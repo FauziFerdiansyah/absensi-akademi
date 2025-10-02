@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel</title>
+    <!-- Box Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet">
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/custom.css">
+    <link rel="stylesheet" href="assets/css/scanner-responsive.css">
+</head>
+<body>
+    <div class="d-flex" id="wrapper">
+      <!-- Sidebar -->
+      <div class="bg-primary-light border-right" id="sidebar-wrapper">
+          <div class="sidebar-heading text-white"><img src="assets/img/logo.png" height="40" alt="logo"></div>
+          <div class="list-group list-group-flush">
+              <a href="index.html" class="list-group-item list-group-item-action bg-primary-light active"><i class="ri-qr-scan-2-line"></i> Absensi Kelas</a>
+              <a href="qrcode.html" class="list-group-item list-group-item-action bg-primary-light"><i class="ri-qr-code-fill"></i> QR COde</a>
+          </div>
+      </div>
+      <!-- /#sidebar-wrapper -->
+
+      <!-- Page Content -->
+      <div id="page-content-wrapper">
+        <nav class="navbar navbar-expand-lg navbar-light bg-light border-bottom">
+          <button class="btn btn-primary" id="menu-toggle"><i class="ri-menu-fold-fill"></i></button>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav ms-auto mt-2 mt-lg-0">
+              <li class="nav-item active">
+                <a class="nav-link" href="https://akademi.co.id/" target="_blank"><i class="ri-earth-fill"></i> Akademi.co.id</a>
+              </li>
+            </ul>
+          </div>
+        </nav>
+
+        <div class="container px-lg-5 py-lg-2 position-relative">
+          <h1 class="mt-4 mb-3 fs-4">Absensi Siswa QR Code</h1>
+          <div class="row mt-4 pb-5">
+            <div class="col-md-7">
+              <div class="card card-border mb-lg-5 mb-3">
+                <div class="card-body">
+                  <h5 class="card-title">Scan Absensi</h5>
+                  <div class="alert alert-info d-flex align-items-center p-2 px-3" role="alert">
+                    <i class="ri-information-2-fill me-2"></i>
+                      <p class="m-0 p-0">Arahkan kode QR pada kamera.</p>
+                  </div>
+                  <!-- Scanner -->
+                  <div class="scanner-container">
+                        <div id="scanner" style="position: relative; width: 100%; max-width: 640px; height: 360px; margin: 0 auto; border-radius: 10px; overflow: hidden;">
+                            <!-- Video akan ditambahkan oleh QuaggaJS -->
+                            
+                            <!-- Loading State -->
+                            <div id="loadingSection" class="d-flex align-items-center justify-content-center h-100" style="background-color: #f8f9fa; border: 2px dashed #dee2e6; display: none;">
+                                <div class="text-center">
+                                    <div class="spinner-border text-primary mb-3" role="status">
+                                        <span class="visually-hidden">Loading...</span>
+                                    </div>
+                                    <p class="text-muted mb-0">Memulai kamera...</p>
+                                </div>
+                            </div>
+                            
+                            <!-- Button Aktifkan Kamera untuk saat belum ada permission -->
+                            <div id="enableCameraSection" class="d-flex align-items-center justify-content-center h-100" style="background-color: #f8f9fa; border: 2px dashed #dee2e6; display: none;">
+                                <div class="text-center">
+                                    <i class="ri-camera-line mb-3" style="font-size: 3rem; color: #6c757d;"></i>
+                                    <p class="text-muted mb-3">Kamera belum diaktifkan</p>
+                                    <button id="enableCameraMainBtn" class="btn btn-primary">
+                                        <i class="ri-camera-line me-2"></i>Aktifkan Kamera
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <!-- Button Mulai Scan untuk saat sudah ada permission -->
+                            <div id="startScanSection" class="d-flex align-items-center justify-content-center h-100" style="background-color: #f8f9fa; border: 2px dashed #dee2e6; display: none;">
+                                <div class="text-center">
+                                    <i class="ri-qr-scan-2-line mb-3" style="font-size: 3rem; color: #28a745;"></i>
+                                    <p class="text-muted mb-3">Siap untuk memulai scan</p>
+                                    <button id="startScanBtn" class="btn btn-success">
+                                        <i class="ri-camera-line me-2"></i>Mulai Scan Absensi
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="scanner-controls mt-3 text-center">
+                            <button id="switchCamera" class="btn btn-secondary" style="display: none;">
+                                <i class="ri-camera-switch-line"></i> Switch Camera
+                            </button>
+                        </div>
+                    </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-5">
+              <div class="card card-border mb-lg-5 mb-3">
+                <div class="card-body">
+                  <h5 class="card-title">Hasil Scan</h5>
+                  <div class="scan-results">
+                    <div class="alert alert-info text-center" id="no-scan-yet">
+                      <i class="ri-qr-scan-2-line"></i> Belum ada hasil scan
+                    </div>
+                    <div id="scan-results" style="display: none;">
+                      <div class="data-absen">
+                        <div class="fw-bold">Nama</div>
+                        <div class="value-absen" id="nama-siswa">-</div>
+                      </div>
+                      <div class="data-absen">
+                        <div class="fw-bold">Kelas</div>
+                        <div class="value-absen" id="kelas-siswa">-</div>
+                      </div>
+                      <div class="data-absen">
+                        <div class="fw-bold">NISN</div>
+                        <div class="value-absen" id="nisn-siswa">-</div>
+                      </div>
+                      <div class="data-absen">
+                        <div class="fw-bold">Status</div>
+                        <div class="value-absen">
+                          <span class="badge bg-success">Hadir</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+        </div>
+      </div>
+      <!-- /#page-content-wrapper -->
+      
+    </div>
+    <!-- /#wrapper -->
+
+    <!-- Camera Permission Modal -->
+    <div class="modal fade" id="cameraPermissionModal" tabindex="-1" aria-labelledby="cameraPermissionModalLabel" aria-hidden="true" data-bs-backdrop="static" data-bs-keyboard="false">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="cameraPermissionModalLabel">
+                        <i class="ri-camera-line"></i> Izin Kamera Diperlukan
+                    </h5>
+                </div>
+                <div class="modal-body text-center">
+                    <div class="mb-3">
+                        <i class="ri-camera-off-line" style="font-size: 3rem; color: #dc3545;"></i>
+                    </div>
+                    <p class="mb-3">Aplikasi memerlukan akses kamera untuk melakukan scan QR code absensi siswa.</p>
+                    <p class="text-muted small">Silakan klik tombol di bawah untuk memberikan izin akses kamera.</p>
+                </div>
+                <div class="modal-footer justify-content-center">
+                    <button type="button" class="btn btn-primary" id="enableCameraBtn">
+                        <i class="ri-camera-line"></i> Aktifkan Kamera
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container untuk notifikasi absensi -->
+    <div class="toast-container position-fixed bottom-0 end-0 p-3" id="toast-container">
+      <!-- Toast akan ditambahkan secara dinamis di sini -->
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay">
+        <div class="loading-content">
+            <img src="assets/img/logo-circle-small.png" alt="Logo" class="loading-logo">
+            <p class="loading-text"><i class="ri-loader-4-line animate-spin d-inline-block"></i> Membuat QR Code...</p>
+        </div>
+    </div>
+
+    <!-- Bootstrap core JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <!-- CryptoJS Library for AES -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
+    <!-- jsQR Library untuk QR Code Scanning -->
+    <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+    <!-- Kjua QR Code Library -->
+    <script src="https://cdn.jsdelivr.net/npm/kjua/dist/kjua.min.js"></script>
+    <!-- Custom JS untuk Scanner -->
+    <script src="assets/js/scanner.js"></script>
+</body>
+</html>

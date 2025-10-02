@@ -1,0 +1,15 @@
+.scan-results {
+  border: 3px dashed var(--primary-color-light2);
+  border-radius: 10px;
+  padding-inline: 15px;
+  padding-block: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.scan-results .data-absen {
+}
+.scan-results .data-absen .value-absen {
+  font-size: 1.2rem;
+  color: var(--black2);
+}
